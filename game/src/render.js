@@ -678,10 +678,28 @@ function drawBackground(ctx, w) {
     ctx.lineWidth = 6;
     ctx.beginPath(); ctx.moveTo(200, 130); ctx.lineTo(200, 280); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(110, 205); ctx.lineTo(290, 205); ctx.stroke();
-    ctx.fillStyle = '#b85c3a';
+    // hanging pans on hooks: string from the ceiling, copper ring, dark
+    // belly + highlight, so they read as pans instead of floating blobs
     for (let i = 0; i < 3; i++) {
+      const px = 980 + i * 80;
+      const py = 170;
+      ctx.strokeStyle = '#8a8a8a';
+      ctx.lineWidth = 4;
       ctx.beginPath();
-      ctx.arc(980 + i * 80, 150, 26, 0, Math.PI * 2);
+      ctx.moveTo(px, 0);
+      ctx.lineTo(px, py - 26);
+      ctx.stroke();
+      ctx.fillStyle = '#b85c3a';
+      ctx.beginPath();
+      ctx.arc(px, py, 26, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#7a3a22';
+      ctx.beginPath();
+      ctx.arc(px, py, 18, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#e8c95a';
+      ctx.beginPath();
+      ctx.arc(px - 7, py - 8, 4, 0, Math.PI * 2);
       ctx.fill();
     }
   }
@@ -696,12 +714,10 @@ function drawBackground(ctx, w) {
   } else {
     ctx.fillStyle = '#8a6b45';
     ctx.fillRect(0, 520, CFG.W, 12);
-    ctx.fillStyle = '#e07b1f';
+    // pumpkins resting on the shelf, with ribs + stem + leaf
     for (let i = 0; i < 6; i++) {
       const px = ((i * 260 - scrollPx * 0.55) % 1500 + 1500) % 1500 - 60;
-      ctx.beginPath();
-      ctx.arc(px, 500, 16, 0, Math.PI * 2);
-      ctx.fill();
+      drawPumpkin(ctx, px, 500, 0);
     }
   }
   // ground
@@ -861,8 +877,10 @@ function drawTitle(ctx, w) {
   ctx.fillRect(0, 0, CFG.W, CFG.H);
   outlineText(ctx, 'TURKEY RUN', CFG.W / 2, 150, 96, '#ffd94d', 'center', 12);
   outlineText(ctx, 'Escape Thanksgiving dinner!', CFG.W / 2, 218, 30, '#ffffff', 'center', 6);
-  drawTurkey(ctx, CFG.W / 2 - 170, 420, w, { run: w.time });
-  drawFarmer(ctx, CFG.W / 2 - 330, 420, 'angry', w.time, false);
+  // characters stand on the grass ground line (feet at GROUND_Y), flanking
+  // the instructions so nothing overlaps
+  drawTurkey(ctx, CFG.W - 150, CFG.GROUND_Y, w, { run: w.time });
+  drawFarmer(ctx, 150, CFG.GROUND_Y, 'angry', w.time, false);
   outlineText(ctx, 'JUMP  Space / Up  •  SLIDE  Down  •  DASH  Shift', CFG.W / 2, 480, 24, '#ffffff', 'center', 5);
   outlineText(ctx, 'Grab corn, pumpkins & feathers — chain combos!', CFG.W / 2, 514, 22, '#ffe9a8', 'center', 5);
   outlineText(ctx, 'Chili = fire speed  •  Shield blocks a hit  •  Magnet pulls food', CFG.W / 2, 544, 22, '#ffe9a8', 'center', 5);
@@ -886,12 +904,15 @@ function drawEnd(ctx, w) {
     outlineText(ctx, 'ESCAPED!', CFG.W / 2, 120, 84, '#ffd94d', 'center', 11);
     outlineText(ctx, 'The turkey lives to gobble another day.', CFG.W / 2, 176, 26, '#ffffff', 'center', 5);
     outlineText(ctx, 'GRADE ' + w.grade, CFG.W / 2, 268, 72, '#7ec8ff', 'center', 10);
-    drawTurkey(ctx, CFG.W / 2 - 300, 300, w, { run: w.time });
+    // grounded on the tile floor, clear of the shelf pumpkin behind it
+    drawTurkey(ctx, CFG.W / 2 - 360, CFG.GROUND_Y, w, { run: w.time });
   } else {
     outlineText(ctx, 'CAUGHT!', CFG.W / 2, 120, 84, '#ff6b5e', 'center', 11);
     outlineText(ctx, 'The farmer grabs the turkey... dinner is served.', CFG.W / 2, 176, 26, '#ffffff', 'center', 5);
-    drawFarmer(ctx, CFG.W / 2 - 60, 300, 'furious', w.time, false);
-    drawTurkey(ctx, CFG.W / 2 + 30, 300, w, { run: 0, squash: 0.1 });
+    // farmer on the right flank, reaching arm toward the turkey beside him,
+    // both standing on the ground line
+    drawFarmer(ctx, 1060, CFG.GROUND_Y, 'furious', w.time, false);
+    drawTurkey(ctx, 1170, CFG.GROUND_Y, w, { run: 0, squash: 0.1 });
   }
   const s = w.stats;
   const rows = [
