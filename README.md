@@ -50,8 +50,10 @@ node serve.ts
 
 Vanilla Canvas 2D, no libraries. All art is drawn procedurally in code and
 all sound is synthesized with WebAudio — the game makes zero network
-requests. Display font is [Luckiest Guy](https://fonts.google.com/specimen/Luckiest+Guy)
-(SIL Open Font License 1.1), vendored offline under `game/fonts/`.
+requests. Display fonts are [Bungee](https://fonts.google.com/specimen/Bungee)
+for the title and [Luckiest Guy](https://fonts.google.com/specimen/Luckiest+Guy)
+for everything else (both SIL Open Font License 1.1), vendored offline under
+`game/fonts/`.
 
 Source is split by job: `config.js` (tuning), `audio.js` (synth SFX),
 `input.js` (keyboard/mouse), `world.js` (state, physics, farmer AI,

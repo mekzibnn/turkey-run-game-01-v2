@@ -5,8 +5,10 @@ import { roadY } from './world.js';
 
 function font(px) { return `${px}px "Luckiest Guy", "Arial Black", sans-serif`; }
 
-function outlineText(ctx, str, x, y, size, fill, align, lineW) {
-  ctx.font = font(size);
+function titleFont(px) { return `${px}px "Bungee", "Arial Black", sans-serif`; }
+
+function outlineText(ctx, str, x, y, size, fill, align, lineW, fontOverride) {
+  ctx.font = fontOverride || font(size);
   ctx.textAlign = align || 'center';
   ctx.textBaseline = 'middle';
   ctx.lineWidth = lineW || Math.max(4, size / 7);
@@ -875,7 +877,7 @@ function drawHUD(ctx, w) {
 function drawTitle(ctx, w) {
   ctx.fillStyle = 'rgba(30,10,0,0.35)';
   ctx.fillRect(0, 0, CFG.W, CFG.H);
-  outlineText(ctx, 'TURKEY RUN', CFG.W / 2, 150, 96, '#ffd94d', 'center', 12);
+  outlineText(ctx, 'TURKEY RUN', CFG.W / 2, 150, 96, '#ffd94d', 'center', 12, titleFont(96));
   outlineText(ctx, 'Escape Thanksgiving dinner!', CFG.W / 2, 218, 30, '#ffffff', 'center', 6);
   // characters stand on the grass ground line (feet at GROUND_Y), flanking
   // the instructions so nothing overlaps

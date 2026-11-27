@@ -25,6 +25,7 @@ async function boot() {
   try {
     await document.fonts.load('32px "Luckiest Guy"');
     await document.fonts.load('96px "Luckiest Guy"');
+    await document.fonts.load('96px "Bungee"');
     await document.fonts.ready;
   } catch (err) {
     // Fall back to system fonts; the game still plays.
